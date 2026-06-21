@@ -1,0 +1,13 @@
+<h1>CREAR CITA</h1>
+
+<label>Introduce el título de la Cita: </label>
+<input type="text" placeholder="Título..." #titulo_cita>
+
+<br><br>
+  
+<label>Introduce la fecha de la Cita: </label>
+<input id="fecha_cita" type="date" #fecha_cita>
+
+  <br><br>
+  
+<button (click)="Anadir(titulo_cita.value, fecha_cita.value)">Añadir</button>
