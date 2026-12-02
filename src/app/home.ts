@@ -7,4 +7,15 @@ import { Component } from '@angular/core'
   styleUrl: './app.css',
 })
 
-export class Home {}
+export class Home 
+{
+  borrar_citas()
+  {
+    let promptd = confirm("¿SEGURO DE ELIMINAR TODOS TUS RECORDATORIOS?");
+
+    if (promptd)
+    {
+      localStorage.clear();
+    }
+  }
+}
