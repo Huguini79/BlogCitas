@@ -8,7 +8,7 @@ import { Component, OnInit } from '@angular/core'
 })
 
 export class VerCitas {
-  citas: string[] = [];
+  citas: any[] = [];
   MilocalStorage = localStorage;
   mensajeResultado = '';
   
@@ -19,11 +19,11 @@ export class VerCitas {
   
   cargarCitas()
   {
-    let datos = localStorage.getItem('citas');
-    
+    let datos = JSON.parse(localStorage.getItem('citas_orden') ?? '[]');
+
     if (datos != null)
     {
-      this.citas = JSON.parse(datos);
+      this.citas = datos;
       
     } else
     {
@@ -32,13 +32,13 @@ export class VerCitas {
     
   }
   
-  Eliminar(cita: string)
+  Eliminar(cita: any)
   {
     if (cita != null)
     {
       this.citas = this.citas.filter(c => c != cita);
       
-      localStorage.setItem('citas', JSON.stringify(this.citas));
+      localStorage.setItem('citas_orden', JSON.stringify(this.citas));
       
     }
   }
